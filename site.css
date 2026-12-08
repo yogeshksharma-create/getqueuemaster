@@ -187,6 +187,7 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-page .page-hero-inner {
+  max-width: 820px;
   margin: 0 auto;
   text-align: center;
 }
@@ -202,21 +203,23 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-container {
-  max-width: 600px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .contact-card {
   overflow: hidden;
+  padding: 36px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: 0 16px 42px rgba(18, 39, 73, 0.1);
 }
 
 .contact-card-header {
   display: grid;
   gap: 20px;
-  padding: clamp(24px, 5vw, 36px);
+  padding: 0 0 24px;
   border-bottom: 1px solid var(--line);
   background: linear-gradient(135deg, #f8fbfa, #eef7f6);
   text-align: center;
@@ -263,11 +266,12 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-form {
-  padding: clamp(24px, 6vw, 40px);
+  padding: 24px 0 0;
 }
 
 .contact-fields {
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 .form-field {
@@ -283,13 +287,14 @@ img, video { max-width: 100%; display: block; }
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 56px;
-  padding: 15px 16px;
+  min-height: 52px;
+  padding: 12px 14px;
   border: 1px solid rgba(22, 50, 92, 0.18);
-  border-radius: 12px;
+  border-radius: 10px;
   background: #fff;
   color: var(--ink);
   font: inherit;
+  font-size: 1rem;
 }
 
 .form-field textarea {
