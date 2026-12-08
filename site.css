@@ -363,13 +363,15 @@ img, video { max-width: 100%; display: block; }
   .cta-box { padding: 26px; }
 }
 
-.contact-container {
-  max-width: 720px;
+.contact-page .contact-container {
+  width: min(900px, calc(100% - 32px));
+  max-width: 900px;
   margin-left: auto !important;
   margin-right: auto !important;
 }
 
 .contact-card {
+  width: 100%;
   overflow: hidden;
   padding: 36px;
   border: 1px solid var(--line);
