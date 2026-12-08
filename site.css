@@ -202,7 +202,7 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-container {
-  max-width: 700px;
+  max-width: 600px;
 }
 
 .contact-card {
@@ -219,6 +219,7 @@ img, video { max-width: 100%; display: block; }
   padding: clamp(24px, 5vw, 36px);
   border-bottom: 1px solid var(--line);
   background: linear-gradient(135deg, #f8fbfa, #eef7f6);
+  text-align: center;
 }
 
 .contact-card-heading h2 {
@@ -237,6 +238,7 @@ img, video { max-width: 100%; display: block; }
   align-items: center;
   gap: 10px;
   width: fit-content;
+  margin: 0 auto;
   padding: 9px 13px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -261,11 +263,11 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-form {
-  padding: clamp(24px, 5vw, 36px);
+  padding: clamp(24px, 6vw, 40px);
 }
 
 .contact-fields {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
 }
 
 .form-field {
@@ -281,8 +283,8 @@ img, video { max-width: 100%; display: block; }
 .form-field select,
 .form-field textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 12px 14px;
+  min-height: 56px;
+  padding: 15px 16px;
   border: 1px solid rgba(22, 50, 92, 0.18);
   border-radius: 12px;
   background: #fff;
@@ -291,7 +293,7 @@ img, video { max-width: 100%; display: block; }
 }
 
 .form-field textarea {
-  min-height: 150px;
+  min-height: 180px;
   resize: vertical;
 }
 
@@ -303,7 +305,8 @@ img, video { max-width: 100%; display: block; }
 }
 
 .contact-submit {
-  justify-self: end;
+  width: 100%;
+  min-height: 56px;
   cursor: pointer;
   font: inherit;
 }
