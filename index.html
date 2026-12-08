@@ -8,6 +8,9 @@
     name="description"
     content="Queue-Master keeps teams aligned with a simple, real-time rotation system. No paper lists, no calling around, no confusion."
   />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -134,6 +137,31 @@
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(18, 39, 73, 0.06);
     }
+
+    .menu-toggle-lines,
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: 0.2s ease;
+    }
+
+    .menu-toggle-lines {
+      position: relative;
+    }
+
+    .menu-toggle-lines::before,
+    .menu-toggle-lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle-lines::before { top: -6px; }
+    .menu-toggle-lines::after { top: 6px; }
 
     .store-badges {
       display: flex;
@@ -265,6 +293,40 @@
       font-size: 0.93rem;
     }
 
+    .hero-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 30px;
+      border: 1px solid rgba(22, 50, 92, 0.08);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.72);
+      box-shadow: 0 12px 32px rgba(18, 39, 73, 0.05);
+    }
+
+    .hero-summary-item {
+      min-height: 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 18px;
+    }
+
+    .hero-summary-item + .hero-summary-item {
+      border-left: 1px solid rgba(22, 50, 92, 0.08);
+    }
+
+    .hero-summary-item strong {
+      color: var(--brand);
+      font-size: 1.05rem;
+      line-height: 1.1;
+    }
+
+    .hero-summary-item span {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
     .hero-visual {
       background: linear-gradient(180deg, #14315a 0%, #0a1325 100%);
       border-radius: 34px;
@@ -314,6 +376,12 @@
       border-radius: var(--radius);
       padding: 26px;
       box-shadow: 0 16px 40px rgba(18, 39, 73, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
     }
 
     .card h3 {
@@ -565,6 +633,15 @@
         align-items: stretch;
       }
 
+      .hero-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-summary-item + .hero-summary-item {
+        border-left: 0;
+        border-top: 1px solid rgba(22, 50, 92, 0.08);
+      }
+
       .hero-copy p,
       .section-head p,
       .cta-content p {
@@ -591,7 +668,7 @@
         <span>GetQueueMaster</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" onclick="toggleMenu()">
-        <i class="fa-solid fa-bars"></i>
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
       </button>
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#problem">Problem</a>
@@ -645,6 +722,11 @@
             <span>✓ Instantly see who’s next</span>
             <span>✓ Keep rotations fair</span>
             <span>✓ Reduce wasted time</span>
+          </div>
+          <div class="hero-summary" aria-label="Queue-Master highlights">
+            <div class="hero-summary-item"><strong>1 shared queue</strong><span>Everyone stays aligned</span></div>
+            <div class="hero-summary-item"><strong>Real-time view</strong><span>Updates stay visible</span></div>
+            <div class="hero-summary-item"><strong>Clear next step</strong><span>Less coordination</span></div>
           </div>
         </div>
 
@@ -729,12 +811,6 @@
             <img src="Simplicity.png" alt="Queue-Master interface with next up card and rotation list" />
             <h3>One clear source of truth</h3>
             <p>The interface highlights the next person up and makes the full rotation easy to review at a glance.</p>
-             <h3>Teams move faster with shared clarity.</h3>
-          <ul>
-            <li>Everyone sees the same real-time queue.</li>
-            <li>Rotation advances clearly after assignment.</li>
-            <li>Workflows stay fair, transparent, and efficient.</li>
-          </ul>
           </article>
         </div>
       </div>
